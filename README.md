@@ -1,10 +1,8 @@
 # Signal Rehearsal
 
-An analytics case study about one decision: when should a dashboard metric interrupt someone?
+A dispatch backlog crosses the threshold on Tuesday and clears on Wednesday. Should someone have been paged? Change the alert rule and replay the same fictional week to see the tradeoff between catching a problem early and interrupting someone for a short-lived spike.
 
-An operations lead wants to hear when orders are piling up. “Alert me above 20” sounds precise until a single late shipment, a delayed data feed, and a sustained backlog all show up in the same week. The broader analytics project lets an analyst define a metric rule, replay it across past checks, and inspect the evidence behind an alert before activating it.
-
-[Try the interactive replay](https://16arsal.github.io/signal-rehearsal/)
+[Run the replay](https://16arsal.github.io/signal-rehearsal/) · [See what changed after usability testing](#what-a-usability-test-changed)
 
 ## One week on the dispatch desk
 
