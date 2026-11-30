@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Rehearsal · Muhammad Arsal</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="https://github.com/16arsal">Muhammad Arsal</a><a href="https://github.com/16arsal/signal-rehearsal">Read the case study</a></header>
+<main>
+<h1>Signal Rehearsal</h1>
+<p class="intro">When should a dispatch lead hear about a backlog? Replay one fictional week of overdue orders and see which checks would trigger an alert.</p>
+<fieldset><legend>Alert rule</legend><div class="controls">
+<label>Overdue orders above<select id="threshold"><option>15</option><option selected>20</option><option>25</option></select></label>
+<label>Consecutive checks to open<select id="delay"><option>1</option><option selected>2</option><option>3</option></select></label>
+</div></fieldset>
+<h2>Weekly replay</h2>
+<p id="summary" class="status" aria-live="polite"></p>
+<table><thead><tr><th scope="col">Day</th><th scope="col">Overdue</th><th scope="col">Check result</th><th scope="col">Alert</th></tr></thead><tbody id="checks"></tbody></table>
+<p>One reading at or below the threshold closes an alert. A missing feed breaks the opening streak and leaves an existing alert open.</p>
+</main>
+<script>
+const week = [["Mon", 11], ["Tue", 24], ["Wed", 15], ["Thu", 27], ["Fri", 31], ["Sat", null], ["Sun", 13]];
+const threshold = document.querySelector("#threshold");
+const delay = document.querySelector("#delay");
+function replay() {
+  const rows = document.querySelector("#checks");
+  rows.replaceChildren();
+  let open = false;
+  let streak = 0;
+  const openings = [];
+  for (const [day, count] of week) {
+    const above = count !== null && count > Number(threshold.value);
+    streak = above ? streak + 1 : 0;
+    let alert = open ? "Still open" : "Quiet";
+    if (!open && streak >= Number(delay.value)) {
+      open = true;
+      alert = "Opened";
+      openings.push(day);
+    } else if (open && count !== null && !above) {
+      open = false;
+      alert = "Recovered";
+    }
+    const check = count === null ? "Missing feed" : above ? "Above limit" : "Within limit";
+    const row = rows.insertRow();
+    for (const value of [day, count ?? "—", check, alert]) row.insertCell().textContent = value;
+  }
+  const dates = openings.length ? " · " + openings.join(", ") : "";
+  document.querySelector("#summary").textContent = openings.length + (openings.length === 1 ? " alert opening" : " alert openings") + dates;
+}
+threshold.addEventListener("change", replay);
+delay.addEventListener("change", replay);
+replay();
+</script>
+</html>

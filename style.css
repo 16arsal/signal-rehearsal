@@ -1,0 +1,23 @@
+:root { color-scheme: light; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #202e32; background: #faf9f6; }
+* { box-sizing: border-box; }
+body { margin: auto; max-width: 900px; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+header { display: flex; gap: 1rem; justify-content: space-between; padding-bottom: 1.2rem; border-bottom: 1px solid #c8ceca; }
+a { color: #215954; text-underline-offset: 3px; }
+h1 { font: 500 clamp(2.5rem, 6vw, 4rem)/1.05 Georgia, serif; margin: 2.2rem 0 .7rem; letter-spacing: -.045em; }
+h2 { font-size: 1.15rem; margin: 1.7rem 0 .85rem; }
+p, li, blockquote { line-height: 1.55; }
+.intro { max-width: 62ch; }
+fieldset { border: 1px solid #c5cdc8; background: #fff; padding: 1rem; border-radius: .4rem; margin: 1.3rem 0; }
+legend, label { font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+select, textarea, button { font: inherit; border: 1px solid #859c96; padding: .55rem; border-radius: .3rem; background: white; color: inherit; }
+label select, label textarea { display: block; margin-top: .4rem; }
+button { background: #244c48; color: white; cursor: pointer; }
+textarea { width: 100%; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border-bottom: 1px solid #d4dad7; text-align: left; padding: .7rem .35rem; }
+th { font-size: .9rem; }
+article { background: #fff; border-left: 3px solid #416c63; margin: 1.2rem 0; padding: .1rem 1rem; }
+blockquote { margin: .5rem 0 1rem; }
+.status { color: #234f48; font-weight: 650; }
+@media (max-width: 480px) { td, th { font-size: .85rem; } header { font-size: .85rem; } }
