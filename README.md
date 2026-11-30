@@ -20,6 +20,14 @@ Change the opening delay to one check. Tuesday now creates a separate interrupti
 
 This standalone example uses seven synthetic observations. The original exploration also covered grouped rules, source readiness and historical replay. The example illustrates alert behavior. Measuring alert fatigue would require observing operators using the rules over time.
 
+## When a chart put the months out of order
+
+In the wider analytics project, a user could sort a breakdown by value and accidentally scramble the months on a chart. Imagine January had 18 orders, February 42 and March 27. Ranking the rows by orders gives February, March, January. Draw a line through those rows and it looks like demand fell throughout the quarter.
+
+I first tried changing the query sort. That left old dashboard cards with the original problem and took away a useful table behavior. The fix belonged in the chart renderer. It orders points on a time axis chronologically, keeps the chosen ranking for the categories in a breakdown, and lets a table display the rows in the order the user requested. Saved charts can use the corrected behavior with their existing queries.
+
+The example numbers above are illustrative. The alert replay demonstrates a separate part of the same analytics work.
+
 ## Run locally
 
 Open `index.html` in a browser. All calculations run on the device.
