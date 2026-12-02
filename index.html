@@ -24,6 +24,7 @@ const delay = document.querySelector("#delay");
 function replay() {
   const rows = document.querySelector("#checks");
   rows.replaceChildren();
+  const requiredChecks = Number(delay.value);
   let open = false;
   let streak = 0;
   const openings = [];
@@ -31,7 +32,7 @@ function replay() {
     const above = count !== null && count > Number(threshold.value);
     streak = above ? streak + 1 : 0;
     let alert = open ? "Still open" : "Quiet";
-    if (!open && streak >= Number(delay.value)) {
+    if (!open && streak >= requiredChecks) {
       open = true;
       alert = "Opened";
       openings.push(day);
@@ -39,7 +40,8 @@ function replay() {
       open = false;
       alert = "Recovered";
     }
-    const check = count === null ? "Missing feed" : above ? "Above limit" : "Within limit";
+    let check = count === null ? "Missing feed" : above ? "Above limit" : "Within limit";
+    if (above && !open) check += ` (${streak} of ${requiredChecks} checks)`;
     const row = rows.insertRow();
     for (const value of [day, count ?? "—", check, alert]) row.insertCell().textContent = value;
   }
